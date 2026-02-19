@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents & Certificates | Suyog Kumbhar</title>
+ 
+    <link rel="icon" type="image/png" href="gallery/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: radial-gradient(circle at top left, #f8fafc, #e2e8f0);
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            padding: 2rem 1.5rem;
+        }
+        h1, h2, h3, h4, h5, h6, .navbar-brand { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 2.5rem;
+            box-shadow: 0 8px 24px rgba(30, 60, 90, 0.06);
+            margin-bottom: 3rem;
+            padding: 0.7rem 2.2rem;
+            position: sticky;
+            top: 1rem;
+            z-index: 1000;
+        }
+
+        .navbar-custom .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #1e3147;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-custom .nav-link {
+            color: #2b4f73;
+            font-weight: 500;
+            border-radius: 2rem;
+            padding: 0.5rem 1.2rem;
+            transition: 0.2s;
+        }
+
+        .navbar-custom .nav-link.active,
+        .navbar-custom .nav-link:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+            padding: 2.2rem 2rem;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1e3147;
+            margin-bottom: 2rem;
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .doc-card {
+            background: #fff;
+            border: 1px solid #e3eaf5;
+            border-radius: 1.2rem;
+            box-shadow: 0 2px 8px rgba(30, 60, 90, 0.04);
+            padding: 1.5rem 1.2rem;
+            text-align: center;
+            transition: box-shadow 0.2s, border 0.2s;
+        }
+
+        .doc-card:hover {
+            box-shadow: 0 8px 24px rgba(13, 110, 253, 0.08);
+            border-color: #0d6efd;
+        }
+
+        .doc-icon {
+            font-size: 2.2rem;
+            color: #0d6efd;
+            margin-bottom: 0.7rem;
+        }
+
+        .doc-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2b4f73;
+            margin-bottom: 0.3rem;
+        }
+
+        .doc-meta {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 1.1rem;
+        }
+
+        .btn-view {
+            background: #0d6efd;
+            color: #fff;
+            border-radius: 2rem;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .btn-view:hover {
+            background: #0b5ed7;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+        }
+
+        @media (max-width: 1200px) {
+            .main-card { padding: 1.2rem 0.5rem; }
+            .doc-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+        }
+        @media (max-width: 900px) {
+            .main-card { padding: 1rem 0.3rem; }
+            .doc-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.7rem; }
+        }
+        @media (max-width: 600px) {
+            .main-card { padding: 0.5rem 0.1rem; }
+            .doc-grid { grid-template-columns: 1fr; }
+            .doc-icon { font-size: 1.1rem; }
+            .doc-title { font-size: 0.9rem; }
+            .doc-meta { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom container" style="margin-top: 1rem;">
+        <a class="navbar-brand" href="index.html"><i class="fas fa-user-graduate me-2"></i>Suyog Kumbhar</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="documents.html">Documents</a>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="doc-grid">
+        <div class="doc-card" 
+     style="filter: grayscale(100%); opacity: 0.6; pointer-events: none;">
+
+    <i class="fas fa-file-pdf doc-icon"></i>
+    
+    <div class="doc-title">MCA Degree Certificate</div>
+    <div class="doc-meta">Master of Computer Applications</div>
+    
+    <button 
+        class="btn btn-view doc-link" 
+        disabled 
+        style="cursor: not-allowed;">
+        <i class="fas fa-eye me-2"></i>View Document
+    </button>
+</div>
+        <div class="doc-card">
+            <i class="fas fa-file-pdf doc-icon"></i>
+            <div class="doc-title">BCA Degree Certificate</div>
+            <div class="doc-meta">Bachelor of Computer Applications</div>
+            <button class="btn btn-view doc-link"
+                data-docsrc="doc/Degree Certificate.pdf"
+                data-doctype="pdf"><i class="fas fa-eye me-2"></i>View Document</button>
+        </div>
+         <div class="doc-card">
+            <i class="fas fa-file-pdf doc-icon"></i>
+            <div class="doc-title">BCA Degree Passing Certificate</div>
+            <div class="doc-meta">Bachelor of Computer Passing Applications</div>
+            <button class="btn btn-view doc-link"
+                data-docsrc="doc/BCA passing certificate.pdf"
+                data-doctype="pdf"><i class="fas fa-eye me-2"></i>View Document</button>
+        </div>
+         <div class="doc-card">
+            <i class="fas fa-file-pdf doc-icon"></i>
+            <div class="doc-title">BCA Degree Result</div>
+            <div class="doc-meta">Bachelor of Computer Applications</div>
+            <button class="btn btn-view doc-link"
+                data-docsrc="doc/last year result.pdf"
+                data-doctype="pdf"><i class="fas fa-eye me-2"></i>View Document</button>
+        </div>
+        <div class="doc-card">
+            <i class="fas fa-clipboard-check doc-icon"></i>
+            <div class="doc-title">10th Marksheet</div>
+            <div class="doc-meta">10th Examination Scorecard</div>
+            <button class="btn btn-view doc-link"
+                data-docsrc="doc/10th.pdf"
+                data-doctype="pdf"><i class="fas fa-eye me-2"></i>View Document</button>
+        </div>
+           <div class="doc-card">
+            <i class="fas fa-clipboard-check doc-icon"></i>
+            <div class="doc-title">12th Marksheet</div>
+            <div class="doc-meta">12th Examination Scorecard</div>
+            <button class="btn btn-view doc-link"
+                data-docsrc="doc/12th.pdf"
+                data-doctype="pdf"><i class="fas fa-eye me-2"></i>View Document</button>
+        </div>
+        <div class="doc-card">
+            <i class="fas fa-award doc-icon"></i>
+            <div class="doc-title">Excellence Award</div>
+            <div class="doc-meta">Academic Achievement Certificate</div>
+            <button class="btn btn-view doc-link"
+                data-docsrc="gallery/special_achivement.jpeg"
+                data-doctype="pdf"><i class="fas fa-eye me-2"></i>View Document</button>
+        </div>
+             <div class="doc-card">
+            <i class="fas fa-award doc-icon"></i>
+            <div class="doc-title">Seminar AI IISER Pune </div>
+            <div class="doc-meta">Attend Seminar</div>
+            <button class="btn btn-view doc-link"
+                data-docsrc="doc/iiser.pdf"
+                data-doctype="pdf"><i class="fas fa-eye me-2"></i>View Document</button>
+        </div>
+           <div class="doc-card">
+            <i class="fas fa-award doc-icon"></i>
+            <div class="doc-title">Ordanace Factory Chanda(a unit of Munitions India Ltd/Ministry of Defence) offer Letter</div>
+            <div class="doc-meta">Offer Letter</div>
+            <button class="btn btn-view doc-link"
+                data-docsrc="doc/ofc.jpeg"
+                data-doctype="pdf"><i class="fas fa-eye me-2"></i>View Document</button>
+        </div>
+        
+           <div class="doc-card">
+            <i class="fas fa-award doc-icon"></i>
+            <div class="doc-title">ALCRONIX Internship offer Letter</div>
+            <div class="doc-meta">Offer Letter</div>
+            <button class="btn btn-view doc-link"
+                data-docsrc="doc/iax.pdf"
+                data-doctype="pdf"><i class="fas fa-eye me-2"></i>View Document</button>
+        </div>
+             <div class="doc-card">
+            <i class="fas fa-award doc-icon"></i>
+            <div class="doc-title">Resume</div>
+            <div class="doc-meta">Resume</div>
+            <button class="btn btn-view doc-link"
+                data-docsrc="doc/suyog_kumbhar.pdf"
+                data-doctype="pdf"><i class="fas fa-eye me-2"></i>View Document</button>
+        </div>
+    </div>
+
+    <!-- Modal for Document Preview -->
+    <div class="modal fade" id="docModal" tabindex="-1" aria-labelledby="docModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="docModalLabel">Document Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="text-align:center; min-height:60vh;">
+                    <div id="docViewerContainer"
+                        style="width:100%; height:60vh; display:flex; align-items:center; justify-content:center; background:#f8fbff;">
+                        <!-- Document will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <div>
+                        <button id="zoomOutBtn" class="btn btn-outline-secondary me-2"><i
+                                class="fas fa-search-minus"></i></button>
+                        <button id="zoomInBtn" class="btn btn-outline-secondary"><i
+                                class="fas fa-search-plus"></i></button>
+                    </div>
+                    <a id="downloadDocBtn" class="btn btn-primary" href="#" download target="_blank"><i
+                            class="fas fa-download"></i> Download</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end doc-grid -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Modal document preview logic
+        let currentScale = 1;
+        let currentDocType = '';
+        let currentDocSrc = '';
+        const docModal = new bootstrap.Modal(document.getElementById('docModal'));
+        const docViewerContainer = document.getElementById('docViewerContainer');
+        const downloadDocBtn = document.getElementById('downloadDocBtn');
+
+        document.querySelectorAll('.btn-view.doc-link').forEach(btn => {
+            btn.addEventListener('click', function () {
+                currentDocSrc = this.getAttribute('data-docsrc');
+                currentDocType = this.getAttribute('data-doctype');
+                currentScale = 1;
+                showDocument(currentDocSrc, currentDocType);
+                downloadDocBtn.href = currentDocSrc;
+                docModal.show();
+            });
+        });
+
+        function showDocument(src, type) {
+            docViewerContainer.innerHTML = '';
+            if (type === 'pdf') {
+                const iframe = document.createElement('iframe');
+                iframe.src = src + '#toolbar=0&zoom=' + (currentScale * 100);
+                iframe.style.width = '100%';
+                iframe.style.height = '60vh';
+                iframe.style.border = 'none';
+                iframe.id = 'docIframe';
+                docViewerContainer.appendChild(iframe);
+            } else if (type === 'img') {
+                const img = document.createElement('img');
+                img.src = src;
+                img.style.maxWidth = (currentScale * 100) + '%';
+                img.style.maxHeight = (currentScale * 60) + 'vh';
+                img.style.borderRadius = '0.7rem';
+                img.id = 'docImg';
+                docViewerContainer.appendChild(img);
+            }
+        }
+
+        document.getElementById('zoomInBtn').onclick = function () {
+            currentScale += 0.1;
+            if (currentScale > 2) currentScale = 2;
+            showDocument(currentDocSrc, currentDocType);
+        };
+        document.getElementById('zoomOutBtn').onclick = function () {
+            currentScale -= 0.1;
+            if (currentScale < 0.5) currentScale = 0.5;
+            showDocument(currentDocSrc, currentDocType);
+        };
+    </script>
+    <script>
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suyog Kumbhar | portfolio</title>
+    <link rel="icon" type="image/png" href="gallery/favicon.png">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter & Space Grotesk for clean advanced look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #3b82f6, #2563eb);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.6);
+        }
+        /* Responsive fixes for navbar and hero */
+        @media (max-width: 1000px) {
+            .navbar-custom { padding: 0.7rem 1rem; margin-bottom: 1.2rem; }
+            .profile-row .card { padding: 1.5rem 1rem !important; }
+        }
+        @media (max-width: 600px) {
+            .navbar-custom { padding: 0.5rem 0.5rem; margin-bottom: 0.8rem; }
+            .profile-row .card { flex-direction: column; align-items: flex-start; padding: 1rem 0.5rem !important; }
+            .avatar-frame { width: 100px !important; height: 100px !important; }
+            .title-section h1 { font-size: 2rem !important; }
+        }
+        /* Add gap between navbar and hero */
+        .navbar-custom { margin-bottom: 2.5rem; }
+        .profile-row { margin-top: 0.5rem; }
+        .profile-row .card { margin-top: 0.5rem; }
+        /* ...existing code... */
+        /* Navbar custom styles */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 2.5rem;
+            box-shadow: 0 8px 24px rgba(30, 60, 90, 0.06);
+            margin-bottom: 4rem;
+            padding: 0.7rem 2.2rem;
+            position: sticky;
+            top: 1rem;
+            z-index: 1000;
+        }
+        .navbar-custom .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #1e3147;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.5px;
+        }
+        .navbar-custom .nav-link {
+            color: #2b4f73;
+            font-weight: 500;
+            font-size: 1rem;
+            border-radius: 2rem;
+            padding: 0.5rem 1.2rem;
+            transition: background 0.15s, color 0.15s;
+        }
+        .navbar-custom .nav-link.active, .navbar-custom .nav-link:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent);
+        }
+        .navbar-toggler {
+            border: none;
+            padding: 0.5rem;
+            transition: transform 0.2s;
+        }
+        .navbar-toggler:hover {
+            transform: scale(1.1);
+        }
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: radial-gradient(circle at top left, #f8fafc, #e2e8f0);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            color: #1e293b;
+            padding: 2rem 1.5rem;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        /* === advanced white card with minimal color accents === */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+            padding: 2rem 2rem 2.2rem;
+            transition: all 0.2s ease;
+        }
+        .card:hover {
+            background: rgba(255, 255, 255, 0.98);
+            border-color: #ffffff;
+            box-shadow: 0 30px 45px -12px rgba(0, 20, 30, 0.08), 0 12px 24px -8px rgba(0, 20, 30, 0.05), inset 0 1px 0 #ffffff;
+        }
+        /* grid system */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.8rem;
+        }
+        /* header profile section */
+        .profile-row {
+            grid-column: span 12;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        .avatar-frame {
+            flex-shrink: 0;
+            width: 180px;
+            height: 180px;
+            border-radius: 3rem;
+            background: white;
+            border: 3px solid rgba(255,255,255,0.8);
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 0.4rem;
+        }
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2.2rem;
+            background: #eef2f6;
+        }
+        .title-section h1 {
+            font-size: 3.1rem;
+            font-weight: 620;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .title-section .subhead {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #435569;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+            margin-top: 0.2rem;
+        }
+        .badge-icon {
+            background: rgba(10, 30, 45, 0.03);
+            border-radius: 100px;
+            padding: 0.3rem 1.1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.7);
+            color: #2b3d52;
+        }
+        /* section titles */
+        .section-title {
+            grid-column: span 12;
+            margin-top: 0.8rem;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        .section-title h2 {
+            font-size: 1.9rem;
+            font-weight: 530;
+            letter-spacing: -0.01em;
+            background: #ffffffd9;
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 2rem 0.4rem 2rem;
+            border-radius: 60px;
+            border: 1px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            display: inline-block;
+            color: #1a3147;
+        }
+        .section-title i {
+            font-size: 2rem;
+            color: #2f4f70;
+            opacity: 0.65;
+        }
+        /* card column spans */
+        .card-lg {
+            grid-column: span 6;
+        }
+        .card-md {
+            grid-column: span 4;
+        }
+        .card-full {
+            grid-column: span 12;
+        }
+        /* details grid for compact info */
+        .details-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+            padding: 0.5rem 0.2rem;
+        }
+        .detail-item i {
+            width: 32px;
+            font-size: 1.3rem;
+            color: #3f5975;
+        }
+        .item-content h4 {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .item-content p, .item-content span {
+            color: #3f5068;
+            font-size: 0.95rem;
+        }
+        /* projects / entries */
+        .project-card, .achievement-item {
+            background: rgba(255,255,255,0.3);
+            border-radius: 2rem;
+            padding: 1.3rem 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: 0.1s;
+        }
+        .project-card:hover {
+            background: white;
+        }
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+        .project-header i {
+            font-size: 1.8rem;
+            color: #2f557a;
+            width: 40px;
+        }
+        .project-title {
+            font-weight: 620;
+            font-size: 1.2rem;
+        }
+        .project-meta {
+            font-size: 0.9rem;
+            color: #546e86;
+            margin-left: auto;
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.5rem 0 0.3rem;
+        }
+        .tag {
+            background: rgba(255,255,255,0.8);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            padding: 0.25rem 1.1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2b4b6e;
+        }
+        .two-col-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+        .skill-badge {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(2px);
+            padding: 0.4rem 1.3rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            border: 1px solid white;
+            color: #1f3a55;
+        }
+        /* contact footer */
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            justify-content: center;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: rgba(255,255,255,0.5);
+            padding: 0.6rem 1.6rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(2px);
+            color: #1f3a57;
+            text-decoration: none;
+            transition: 0.1s;
+        }
+        .contact-item:hover {
+            background: white;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.7);
+            margin: 1.2rem 0;
+        }
+        @media (max-width: 1200px) {
+            .card-lg, .card-md { grid-column: span 12; }
+            .container { max-width: 1000px; }
+        }
+        @media (max-width: 900px) {
+            .card-lg, .card-md { grid-column: span 12; }
+            .container { max-width: 700px; }
+        }
+        @media (max-width: 600px) {
+            .profile-row { flex-direction: column; align-items: flex-start; }
+            .title-section h1 { font-size: 2rem; }
+            .container { max-width: 100vw; padding: 0.5rem; }
+            .card { padding: 1rem 0.5rem 1.2rem; }
+        }
+        /* New styles for project images and links */
+        .project-thumb {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        .project-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1.2rem;
+            font-size: 0.9rem;
+        }
+        .project-links a {
+            text-decoration: none;
+            color: #2b4f73;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .project-links a:hover { text-decoration: underline; }
+        /* Certificate Gallery */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .cert-item img {
+            width: 100%;
+            border-radius: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .cert-item img:hover { transform: scale(1.03); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .cert-title { font-size: 0.9rem; text-align: center; margin-top: 0.5rem; color: #445; font-weight: 500; }
+        /* Highlight Card for PhD Portal */
+        .highlight-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(235, 245, 255, 0.95));
+            border: 1px solid #b6dfff;
+            box-shadow: 0 10px 25px rgba(13, 110, 253, 0.1);
+        }
+        .feature-list {
+            list-style: none;
+            margin: 0.8rem 0;
+            padding: 0;
+        }
+        .feature-list li {
+            font-size: 0.9rem;
+            color: #445;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+        .feature-list li i { color: #0d6efd; margin-top: 0.25rem; font-size: 0.8rem; }
+        
+        /* Animation Classes */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+    </style>
+</head>
+<body>
+<!-- NAVBAR START -->
+<nav class="navbar navbar-expand-lg navbar-light navbar-custom container" style="margin-top: 1rem;">
+    <a class="navbar-brand" href="index.html"><i class="fas fa-user-graduate me-2"></i> Suyog Kumbhar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-1">
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="skills.html">Skills</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="projects.html">Projects</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="gallery.html">Gallery</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="documents.html">Documents</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+<!-- NAVBAR END -->
+<div class="container">
+    <div class="grid">
+        <!-- ========== ADVANCED HERO SECTION ========== -->
+        <div class="profile-row reveal">
+            <div class="card" style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 3rem; align-items: center; width: 100%; padding: 3rem; background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%); border: 1px solid rgba(209, 228, 255, 0.5); box-shadow: 0 20px 40px rgba(13, 110, 253, 0.08);">
+                <div class="avatar-frame">
+                    <img src="gallery/profile.png" alt=" Suyog Kumbhar">
+                </div>
+                <div class="title-section">
+                    <h1 style="font-size: 2.8rem; font-weight: 700; background: linear-gradient(135deg, #1e2b3a, #0d6efd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"> Suyog Kumbhar</h1>
+                    <div class="subhead" style="font-size: 1.1rem; color: #0d6efd; font-weight: 600; margin-bottom: 0.7rem;">
+                        Dedicated to inspiring students through quality education and practical learning in Computer Applications.
+                    </div>
+                    <div style="margin-bottom: 1.2rem; color: #2b4f73; font-size: 1.1rem;">
+                        MCA, BCA | Academic Excellence Awardee | Passionate about research, and technology innovation.<br>
+                        <span style="color:#0d6efd; font-weight:500;">Empowering students for a digital future.</span>
+                    </div>
+                    <div style="display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center;">
+                        <span class="badge-icon"><i class="far fa-envelope" style="margin-right: 0.3rem;"></i>suyogkumbhar201@gmail.com</span>
+                        <span class="badge-icon"><i class="fas fa-phone-alt"></i> +91 93077 35977</span>
+                        <span class="badge-icon"><i class="fab fa-linkedin-in"></i> suyog-kumbhar-0481102a4</span>
+                        <span class="badge-icon"><i class="fas fa-map-pin"></i> Wathar, Kolhapur</span>
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <a href="documents.html" class="btn btn-primary" style="background:#0d6efd; border:none; border-radius:2rem; padding:0.7rem 2.2rem; font-size:1.1rem; font-weight:600; box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);">View Documents</a>
+                        <a href="gallery.html" class="btn btn-outline-primary" style="border-radius:2rem; padding:0.7rem 2.2rem; font-size:1.1rem; font-weight:600; margin-left:1rem;">View Gallery</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== LEFT COLUMN: ACADEMICS + SOFT SKILLS ========== -->
+        <div class="card-lg card reveal stagger-1">
+            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1.6rem;">
+                <i class="fas fa-graduation-cap" style="font-size: 2rem; color: #2b4f73;"></i>
+                <h2 style="font-weight: 550; font-size: 1.8rem;">Academic & details</h2>
+            </div>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <i class="fas fa-laptop-code"></i>
+                    <div class="item-content">
+                        <h4>Master of Computer Application (MCA)</h4>
+                        <p>Tatyasaheb Kore Institute of Engineering and Technology, Warananagar</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-university"></i>
+                    <div class="item-content">
+                        <h4>Bachelor of Computer Applications</h4>
+                        <p>Shivaji University, Kolhapur (2021–2024) · 80.67%</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-school"></i>
+                    <div class="item-content">
+                        <h4>H.S.C (12th)</h4>
+                        <p>Parashar College, Paragon · 77.33% (2020–2021)</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-school"></i>
+                    <div class="item-content">
+                        <h4>S.S.C (10th)</h4>
+                        <p>Kini Highschool, Kini · 78.00% (2018–2019)</p>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+            <div style="margin-top: 0.5rem;">
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <span class="badge-icon"><i class="fas fa-heart"></i> Languages: English, Hindi, Marathi</span>
+                    <span class="badge-icon"><i class="fas fa-birthday-cake"></i> DOB: 20 Oct 2003</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== RIGHT COLUMN: PROFILE SUMMARY + SOFT SKILLS ========== -->
+        <div class="card-lg card reveal stagger-2">
+            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1.6rem;">
+                <i class="fas fa-user-alt" style="font-size: 2rem; color: #2b4f73;"></i>
+                <h2 style="font-weight: 550; font-size: 1.8rem;">Profile & soft skills</h2>
+            </div>
+            <div style="font-size: 1rem; color: #2f405a; margin-bottom: 1.5rem; background: rgba(255,255,255,0.5); padding: 1.2rem 1.8rem; border-radius: 2rem;">
+                <i class="fas fa-quote-left" style="margin-right: 0.4rem; opacity: 0.5;"></i>
+                Motivated MCA student with strong expertise in coding, problem‑solving. Eager to innovate, learn new technologies, and contribute meaningfully to forward‑thinking development teams.
+            </div>
+          <div>
+    <h3 style="font-weight: 500; margin-bottom: 1rem;">
+        <i class="far fa-smile" style="margin-right: 0.6rem;"></i>
+        Soft Skills
+    </h3>
+
+    <div style="display: flex; flex-wrap: wrap;">
+        <span style="display:inline-block; padding:8px 14px; margin:6px; border-radius:20px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; font-size:14px; font-weight:500; letter-spacing:0.3px;">
+            Focused
+        </span>
+
+        <span style="display:inline-block; padding:8px 14px; margin:6px; border-radius:20px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; font-size:14px; font-weight:500; letter-spacing:0.3px;">
+            Passionate
+        </span>
+
+        <span style="display:inline-block; padding:8px 14px; margin:6px; border-radius:20px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; font-size:14px; font-weight:500; letter-spacing:0.3px;">
+            Thinker
+        </span>
+
+        <span style="display:inline-block; padding:8px 14px; margin:6px; border-radius:20px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; font-size:14px; font-weight:500; letter-spacing:0.3px;">
+            Directed
+        </span>
+
+        <span style="display:inline-block; padding:8px 14px; margin:6px; border-radius:20px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; font-size:14px; font-weight:500; letter-spacing:0.3px;">
+            Team Collaboration
+        </span>
+    </div>
+</div>
+            <hr>
+            <div style="margin-top: 0.8rem;">
+                <span><i class="fas fa-code"></i> Core:  C/C++, Java, Python, PHP, MySQL, React, Bootstrap</span>
+            </div>
+        </div>
+
+        <!-- ========== TECHNICAL SKILLS (FULL WIDTH MINI CARD) ========== -->
+        <div class="card-full card reveal">
+            <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: space-between;">
+                <div><i class="fas fa-cogs" style="font-size: 1.8rem; color: #2b4f73;"></i> <strong style="font-size: 1.4rem;">Technical skills</strong></div>
+                <div class="two-col-list">
+                    <span class="skill-badge"><i class="fab fa-java"></i> Java</span>
+                    <span class="skill-badge"><i class="fab fa-python"></i> Python</span>
+                    <span class="skill-badge"><i class="fas fa-code"></i> C/C++</span>
+                    <span class="skill-badge"><i class="fab fa-js"></i> JavaScript</span>
+                    <span class="skill-badge"><i class="fab fa-php"></i> PHP</span>
+                    <span class="skill-badge"><i class="fas fa-database"></i> MySQL</span>
+                    <span class="skill-badge"><i class="fab fa-react"></i> React</span>
+                    <span class="skill-badge"><i class="fab fa-bootstrap"></i> Bootstrap5</span>
+                    <span class="skill-badge"><i class="fab fa-laravel"></i> Laravel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ACADEMIC PROJECTS (left half) ========== -->
+        <div class="card-lg card reveal stagger-1">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;">
+                <i class="fas fa-folder-open" style="font-size: 2rem; color: #1e3b5a;"></i>
+                <h2 style="font-size: 1.8rem; font-weight: 540;">Academic projects</h2>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <i class="fas fa-check-circle"></i>
+                    <span class="project-title">Academark Tools</span>
+                    <span class="project-meta">May 2024 – June 2024</span>
+                </div>
+                <p>Student Attendance web application with PHP/MySQL. Secure login, session management, attendance tracking.</p>
+                <div class="tech-tags">
+                    <span class="tag">HTML</span><span class="tag">Bootstrap</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span>
+                </div>
+                <img src="gallery/Phd_dashboard.png" alt="Academark Project" class="project-thumb">
+                <div class="project-links">
+                   <!-- <a href="#"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    <a href="#"><i class="fab fa-github"></i> Source Code</a>
+                    <a href="#"><i class="fas fa-file-alt"></i> Documentation</a>-->
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <i class="fas fa-leaf"></i>
+                    <span class="project-title">GoGreen Reward</span>
+                </div>
+                <p>Sustainable practices reward system. Points‑based platform aligned with UN SDGs. Tracks recycling, plastic reduction.</p>
+                <div class="tech-tags">
+                    <span class="tag">HTML/Bootstrap</span><span class="tag">JS</span><span class="tag">PHP</span><span class="tag">MySQL</span>
+                </div>
+                <img src="gallery/Go_green.png" alt="GoGreen Project" class="project-thumb">
+                <div class="project-links">
+                    <a href="http://gogreenreward.is-great.net/" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    <a href="#"><i class="fas fa-file-pdf"></i> Project Report</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <i class="fas fa-book-open"></i>
+                    <span class="project-title">Daily Diary</span>
+                </div>
+                <p>Cross‑platform mobile app (React Native + Expo, Express, MongoDB). Record daily activities, habits, visual insights.</p>
+                <div class="tech-tags">
+                    <span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Express</span><span class="tag">MongoDB</span>
+                </div>
+                <img src="gallery/daily_dairy_dashboard.png" alt="Daily Diary Project" class="project-thumb">
+                <div class="project-links">
+                    <a href="https://github.com/Suyog2022"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="doc/Piezoelectric-Footsteps-Harvesting-System.pdf"><i class="fas fa-file-powerpoint"></i> Demo PPT</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== REAL-TIME + ACHIEVEMENTS (right half) ========== -->
+        <div class="card-lg card reveal stagger-2">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;">
+                <i class="fas fa-trophy" style="font-size: 2rem; color: #1e3b5a;"></i>
+                <h2 style="font-size: 1.8rem; font-weight: 540;">Achievements & live</h2>
+            </div>
+            
+            <!-- Enhanced PhD Portal Card -->
+            <div class="project-card highlight-card">
+                <div class="project-header">
+                    <i class="fas fa-university" style="color: #0d6efd;"></i>
+                    <span class="project-title" style="color: #0b5ed7;">PhD Entrance Portal</span>
+                    <span class="project-meta">Dec 2025 – Jan 2025</span>
+                </div>
+                <p>A comprehensive web portal for managing PhD entrance exams. Handles the entire lifecycle from student registration to hall ticket generation.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Secure Candidate Registration & Document Upload</li>
+                    <li><i class="fas fa-check-circle"></i> Admin Dashboard for Application Verification</li>
+                    <li><i class="fas fa-check-circle"></i> Automated Hall Ticket Generation (PDF)</li>
+                    <li><i class="fas fa-check-circle"></i> Payment Gateway Integration</li>
+                </ul>
+                <div class="tech-tags"><span class="tag" style="background:#e7f1ff; color:#0d6efd;">PHP</span><span class="tag" style="background:#e7f1ff; color:#0d6efd;">MySQL</span><span class="tag" style="background:#e7f1ff; color:#0d6efd;">Bootstrap 5</span><span class="tag" style="background:#e7f1ff; color:#0d6efd;">AJAX</span></div>
+                <img src="gallery/Phd_login.png" alt="Entrance Portal" class="project-thumb" style="border-color: #b6dfff;">
+                <div class="project-links">
+                    <a href="https://waranauniversity.org/phd-entrance/login.php" style="color: #0d6efd;"><i class="fas fa-external-link-alt"></i> Live Portal</a>
+                    <a href="doc/Complete College Management System Documentation.pdf" style="color: #0d6efd;"><i class="fas fa-info-circle"></i> Case Study</a>
+                </div>
+            </div>
+
+            <!-- German Language Portal -->
+            <div class="project-card highlight-card" style="border-color: #ffeeba; background: linear-gradient(135deg, #fffdf5, #fff);">
+                <div class="project-header">
+                    <i class="fas fa-language" style="color: #ffc107;"></i>
+                    <span class="project-title" style="color: #d39e00;">German Language Portal</span>
+                    <span class="project-meta">Live Project</span>
+                </div>
+                <p>Web-based registration system for German language courses. Streamlines student enrollment and admin verification.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Seamless Student Registration Process</li>
+                    <li><i class="fas fa-check-circle"></i> Admin Panel for Student Management</li>
+                    <li><i class="fas fa-check-circle"></i> AJAX-based Real-time Validation</li>
+                </ul>
+                <div class="tech-tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Bootstrap 5</span><span class="tag">AJAX</span></div>
+            </div>
+
+            <div style="margin: 1.5rem 0 0.2rem;">
+                <h3><i class="fas fa-medal" style="margin-right: 0.8rem;"></i>Achievements</h3>
+            </div>
+            <div class="achievement-item">
+                <i class="fas fa-star" style="color: #c99f1e; margin-right: 0.8rem;"></i> First Prize – Academic Excellence in BCA (top rank)
+            </div>
+            <div class="achievement-item">
+                <i class="fas fa-star" style="color: #c99f1e; margin-right: 0.8rem;"></i> First Prize – Coding Competition, Willingdon College, Sangli
+            </div>
+            <div class="achievement-item">
+                <i class="fas fa-crown" style="color: #0d6efd; margin-right: 0.8rem;"></i> <strong>Technoparv 2k26 Lead:</strong> Successfully organized MCA Dept event. Managed Coding Competition (150+ entries) & Treasure Hunt (70+ entries).
+            </div>
+            <div class="achievement-item">
+                <i class="fas fa-laptop-code" style="color: #198754; margin-right: 0.8rem;"></i> <strong>Developed MCQ Platform:</strong> Created a secure, anti-cheat exam portal for Technoparv competitions.
+            </div>
+        </div>
+
+        <!-- ========== CONFERENCES & SEMINARS (FULL WIDTH) ========== -->
+        <div class="card-full card reveal">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;">
+                <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: #1e3b5a;"></i>
+                <h2 style="font-size: 1.8rem; font-weight: 540;">Conferences & Seminars</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="achievement-item"><i class="fas fa-microphone-alt text-primary me-2"></i> Attended National Conference on Emerging Technologies in CS</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="achievement-item"><i class="fas fa-users text-primary me-2"></i> Participated in Seminar on AI & Machine Learning Trends</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CERTIFICATES & APPRECIATION (FULL WIDTH) ========== -->
+        <div class="card-full card reveal">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem;">
+                <i class="fas fa-certificate" style="font-size: 2rem; color: #1e3b5a;"></i>
+                <h2 style="font-size: 1.8rem; font-weight: 540;">Certificates & Appreciation</h2>
+            </div>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=300&q=80" alt="Python Certificate">
+                    <div class="cert-title">Python (Great Learning)</div>
+                </div>
+                <div class="cert-item">
+                    <img src="https://images.unsplash.com/photo-1621839673705-6617adf9e890?auto=format&fit=crop&w=300&q=80" alt="Web Dev Certificate">
+                    <div class="cert-title">HTML, CSS & JS (LetsUpgrade)</div>
+                </div>
+                <div class="cert-item">
+                    <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=300&q=80" alt="React Certificate">
+                    <div class="cert-title">React (LetsUpgrade)</div>
+                </div>
+                <div class="cert-item">
+                    <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=300&q=80" alt="ML Certificate">
+                    <div class="cert-title">Machine Learning (IBM)</div>
+                </div>
+                <div class="cert-item">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=300&q=80" alt="Appreciation Letter">
+                    <div class="cert-title">Appreciation Letter</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PERSONAL & CONTACT CARD (full width) ========== -->
+        <div class="card-full card reveal">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+                <h3 style="font-weight: 500; display: flex; gap: 0.5rem;"><i class="fas fa-id-card"></i> Personal details</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 1.2rem;">
+                    <span><i class="fas fa-map-marker-alt" style="opacity: 0.7;"></i> Wathar, Kolhapur, Maharashtra</span>
+                    <span><i class="fas fa-language"></i> English, Hindi, Marathi</span>
+                </div>
+            </div>
+            <hr>
+            <div class="contact-links">
+                <a href="#" class="contact-item"><i class="far fa-envelope"></i> suyogkumbhar201@gmail.com</a>
+                <a href="#" class="contact-item"><i class="fas fa-phone-alt"></i> +91 93077 35977</a>
+                <a href="#" class="contact-item"><i class="fab fa-linkedin-in"></i> suyog-kumbhar-0481102a4</a>
+                <span class="contact-item"><i class="fas fa-map-pin"></i> Wathar</span>
+            </div>
+            <div style="margin-top: 1.5rem; text-align: center; font-size: 0.8rem; opacity: 0.6;">
+                <i class="far fa-copyright"></i> 2026 Suyog Kumbhar – built from MCA portfolio
+            </div>
+        </div>
+
+    </div> <!-- end grid -->
+</div> <!-- end container -->
+</body>
+<!-- Bootstrap 5 JS (for navbar toggling) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Advanced Scroll Reveal Animation
+    const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</html>
